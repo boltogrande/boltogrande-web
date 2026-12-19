@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>BOLTÓGRANDE</title>
 <!-- Pàgina oculta: cap enllaç ni menú de la web hi porta. Només s'hi arriba pel QR de la targeta de regal del vinil GUILTY PÈSOL. -->
-<link rel="stylesheet" href="style.css?v=20261219g">
+<link rel="stylesheet" href="style.css?v=20261219h">
 <style>
   /* Fons i colors de l'interior del llibret de la targeta */
   html { background: #569d4e; }
@@ -28,15 +28,16 @@
      Per veure-les, obre /regal?capes (es pinten en vermell). */
   .player { position: relative; container-type: inline-size; }
   .player .blk { position: absolute; z-index: 2; background: transparent; cursor: default; border-radius: 0; }
-  /* Mides en px des de les vores. Mòbil (reproductor estret): portada petita a dalt a l'esquerra, [untitled] a dalt a la dreta, títol i artista entremig; barra i controls a partir dels 140 px. */
-  .player .blk-cover { left: 14px; top: 14px; width: 116px; height: 114px; border-top-left-radius: 20px; }
-  .player .blk-title { left: 128px; top: 62px; right: 0; height: 66px; }
-  .player .blk-logo  { right: 10px; top: 14px; width: 100px; height: 38px; }
-  /* Escriptori (reproductor ample): portada més gran (fins als ~170 px), títol i artista entre els 90 i els 142 px; barra i controls a partir dels 148 px. */
-  @container (min-width: 520px) {
-    .player .blk-cover { left: 14px; top: 14px; width: 164px; height: 164px; }
-    .player .blk-title { left: 185px; top: 90px; right: 0; height: 52px; }
-    .player .blk-logo  { right: 14px; top: 18px; width: 84px; height: 34px; }
+  /* Capes generoses (sempre deixen una franja de seguretat sobre la barra i els controls, que comencen a ~144 px d'alçada).
+     Reproductor estret (<380 px): portada petita a dalt a l'esquerra, [untitled] a dalt a la dreta, títol i artista entremig. */
+  .player .blk-cover { left: 10px; top: 10px; width: 124px; height: 122px; border-top-left-radius: 20px; }
+  .player .blk-title { left: 128px; top: 60px; right: 0; height: 78px; }
+  .player .blk-logo  { right: 6px; top: 10px; width: 108px; height: 46px; }
+  /* Reproductor més ample (disseny d'escriptori, també en finestres estretes): portada de ~145 px, títol i artista a 99-136 px, controls a partir dels 148 px. */
+  @container (min-width: 380px) {
+    .player .blk-cover { left: 10px; top: 10px; width: 172px; height: 170px; }
+    .player .blk-title { left: 128px; top: 60px; right: 0; height: 80px; }
+    .player .blk-logo  { right: 8px; top: 12px; width: 100px; height: 42px; }
   }
   .player.capes .blk { background: rgba(255, 0, 0, .35); outline: 2px solid red; }
   /* Vinyeta d'accés: ocupa el lloc del reproductor fins que es valida la comanda. Dos colors i textura de tinta com la resta de la web */
@@ -94,6 +95,12 @@
     // Sense allow-popups ni allow-top-navigation: el reproductor no pot obrir pestanyes noves ni portar la pàgina a la web d'Untitled
     f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
     player.innerHTML = ""; player.appendChild(f);
+    // Si, per qualsevol enllaç, el marc acaba carregant una altra pàgina (la web d'Untitled), es recarrega el reproductor
+    var loads = 0, resets = 0, first = 0;
+    f.addEventListener("load", function () {
+      loads++; if (loads === 1) { first = Date.now(); return; }
+      if (Date.now() - first > 1500 && resets < 5) { resets++; loads = 0; f.src = url; }
+    });
     ["cover", "title", "logo"].forEach(function (z) {
       var d = document.createElement("div"); d.className = "blk blk-" + z; d.setAttribute("aria-hidden", "true");
       d.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
