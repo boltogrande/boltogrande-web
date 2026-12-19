@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>BOLTÓGRANDE</title>
 <!-- Pàgina oculta: cap enllaç ni menú de la web hi porta. Només s'hi arriba pel QR de la targeta de regal del vinil GUILTY PÈSOL. -->
-<link rel="stylesheet" href="style.css?v=20261219d">
+<link rel="stylesheet" href="style.css?v=20261219e">
 <style>
   /* Fons i colors de l'interior del llibret de la targeta */
   html { background: #569d4e; }
@@ -23,6 +23,15 @@
   .hw-text { width: min(100%, 640px); }
   .player { width: min(100%, 640px); }
   .player iframe { display: block; width: 100%; height: 344px; border: 0; border-radius: 24px; }
+  /* Capes transparents sobre el reproductor: la portada, el títol de l'àlbum i el logo d'Untitled no fan res en tocar-los (així ningú surt de /regal cap a la web d'Untitled).
+     Només queden clicables el play, el rebobinar/avançar i els tracks. Les posicions són percentatges de la caixa del reproductor: ajustables aquí.
+     Per veure-les, obre /regal?capes (es pinten en vermell). */
+  .player { position: relative; }
+  .player .blk { position: absolute; z-index: 2; background: transparent; cursor: default; border-radius: 0; }
+  .player .blk-cover { left: 0; top: 0; width: 34%; height: 60%; border-top-left-radius: 24px; }
+  .player .blk-title { left: 34%; top: 0; width: 66%; height: 24%; border-top-right-radius: 24px; }
+  .player .blk-logo  { right: 0; bottom: 0; width: 20%; height: 16%; border-bottom-right-radius: 24px; }
+  .player.capes .blk { background: rgba(255, 0, 0, .35); outline: 2px solid red; }
   /* Vinyeta d'accés: ocupa el lloc del reproductor fins que es valida la comanda. Dos colors i textura de tinta com la resta de la web */
   .gate { --fosc: #0b4a10; --clar: #abcea7; box-sizing: border-box; min-height: 344px; margin: 0; padding: 34px clamp(20px, 6vw, 44px); border-radius: 24px;
     background: var(--fosc); color: var(--clar); display: flex; flex-direction: column; justify-content: center; gap: 18px; text-align: left; }
@@ -75,7 +84,15 @@
   function show(url) {
     var f = document.createElement("iframe");
     f.src = url; f.title = "Reproductor BOLTÓGRANDE"; f.allow = "picture-in-picture"; f.setAttribute("allowfullscreen", "");
+    // Sense allow-popups ni allow-top-navigation: el reproductor no pot obrir pestanyes noves ni portar la pàgina a la web d'Untitled
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
     player.innerHTML = ""; player.appendChild(f);
+    ["cover", "title", "logo"].forEach(function (z) {
+      var d = document.createElement("div"); d.className = "blk blk-" + z; d.setAttribute("aria-hidden", "true");
+      d.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
+      player.appendChild(d);
+    });
+    if (/[?&]capes\b/.test(location.search)) player.classList.add("capes");
   }
   // L'accés es recorda 24 h en aquest dispositiu: durant aquest temps el reproductor s'obre directament; passat el dia torna a demanar la comanda.
   var DIA = 24 * 60 * 60 * 1000;
