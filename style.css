@@ -354,8 +354,9 @@ body.gated .announce { margin-top: 120px; }
   .shows .show .city, .shows .show .date, .shows .show .venue { animation: none; }
 }
 
-/* Logo de la capçalera: en passar-hi el cursor (o tocar-lo al mòbil) creix una mica i tremola com a la presentació inicial (traç dibuixat a mà, fotograma a fotograma) */
-.site-header .home img { transform-origin: left center; transition: transform .18s ease; will-change: transform; }
+/* Logo de la capçalera: en passar-hi el cursor (o tocar-lo al mòbil) creix una mica i BOLTÓ i GRANDE es mouen per separat, tremolant com a la presentació inicial (traç dibuixat a mà, fotograma a fotograma).
+   logo.js parteix el logo en dues capes (BOLTÓ | GRANDE); sense JS, tot el logo creix i tremola d'una peça. */
+.site-header .home img { transition: transform .18s ease; will-change: transform; }
 @keyframes logo-boil {
   0%   { transform: scale(1.1) rotate(-1.6deg) translate(0, 0); }
   25%  { transform: scale(1.13) rotate(1.3deg) translate(1px, -1px); }
@@ -363,8 +364,36 @@ body.gated .announce { margin-top: 120px; }
   75%  { transform: scale(1.13) rotate(1.7deg) translate(1px, 0); }
   100% { transform: scale(1.1) rotate(-1.6deg) translate(0, 0); }
 }
-@media (hover: hover) { .site-header .home:hover img { animation: logo-boil .5s steps(1, end) infinite; transform: scale(1.1); } }
-.site-header .home:active img, .site-header .home.wob img { animation: logo-boil .5s steps(1, end) infinite; transform: scale(1.1); }
+@keyframes logo-boil-l {
+  0%   { transform: scale(1.1) rotate(-3deg) translate(0, -1px); }
+  25%  { transform: scale(1.13) rotate(1.6deg) translate(-1px, 1px); }
+  50%  { transform: scale(1.09) rotate(-1.4deg) translate(0, -2px); }
+  75%  { transform: scale(1.13) rotate(2.6deg) translate(-1px, 0); }
+  100% { transform: scale(1.1) rotate(-3deg) translate(0, -1px); }
+}
+@keyframes logo-boil-r {
+  0%   { transform: scale(1.1) rotate(3deg) translate(0, 1px); }
+  25%  { transform: scale(1.12) rotate(-2deg) translate(1px, -1px); }
+  50%  { transform: scale(1.09) rotate(2deg) translate(0, 2px); }
+  75%  { transform: scale(1.13) rotate(-3deg) translate(1px, 0); }
+  100% { transform: scale(1.1) rotate(3deg) translate(0, 1px); }
+}
+.site-header .home { position: relative; }
+.site-header .home img { transform-origin: left center; }
+.site-header .home.split img.lg-l, .site-header .home.split img.lg-r { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
+.site-header .home.split img.lg-l { clip-path: inset(0 50.4% 0 0); transform-origin: 30% 60%; }
+.site-header .home.split img.lg-r { clip-path: inset(0 0 0 49.6%); transform-origin: 70% 60%; }
+@media (hover: hover) {
+  .site-header .home:not(.split):hover img { animation: logo-boil .5s steps(1, end) infinite; transform: scale(1.1); }
+  .site-header .home.split:hover img.lg-main { visibility: hidden; }
+  .site-header .home.split:hover img.lg-l { visibility: visible; animation: logo-boil-l .5s steps(1, end) infinite; }
+  .site-header .home.split:hover img.lg-r { visibility: visible; animation: logo-boil-r .42s steps(1, end) infinite; }
+}
+.site-header .home:not(.split):active img, .site-header .home:not(.split).wob img { animation: logo-boil .5s steps(1, end) infinite; transform: scale(1.1); }
+.site-header .home.split:active img.lg-main, .site-header .home.split.wob img.lg-main { visibility: hidden; }
+.site-header .home.split:active img.lg-l, .site-header .home.split.wob img.lg-l { visibility: visible; animation: logo-boil-l .5s steps(1, end) infinite; }
+.site-header .home.split:active img.lg-r, .site-header .home.split.wob img.lg-r { visibility: visible; animation: logo-boil-r .42s steps(1, end) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .site-header .home:hover img, .site-header .home:active img, .site-header .home.wob img { animation: none; transform: scale(1.08); }
+  .site-header .home:hover img, .site-header .home:active img, .site-header .home.wob img { animation: none !important; }
+  .site-header .home.split:hover img.lg-l, .site-header .home.split:hover img.lg-r { transform: scale(1.08); }
 }
