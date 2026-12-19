@@ -8,7 +8,9 @@ vàlids no es pot treure l'enllaç.
 Ús:
   python3 tools/regal_claus.py comandes.json "https://untitled.stream/embed/XXXX" > assets/regal-claus.json
 
-comandes.json: [{"num": "#1001", "noms": ["Nom Cognom", "Altre nom de l'enviament"]}, ...]
+comandes.json: [{"num": "#1001", "noms": [["Nom", "Cognom1 Cognom2"], "Nom Complet"]}, ...]
+  Cada nom pot ser [nom, cognoms] o un text sencer. S'accepten: el nom sencer, només el nom
+  de pila, i el nom de pila + el primer cognom. El número val amb # o sense.
 """
 import sys, json, os, hashlib, base64, unicodedata, re
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -24,6 +26,24 @@ def norm_nom(s):
     s = re.sub(r"[^a-z0-9ñç ]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
+def variants(noms):
+    out = set()
+    for n in noms:
+        if isinstance(n, (list, tuple)):
+            first, last = norm_nom(n[0] or ""), norm_nom(n[1] if len(n) > 1 and n[1] else "")
+            if not first: first, last = last, ""
+            if not first: continue
+            f = first.split()
+            out.add(first); out.add(f[0])
+            if last:
+                out.add(first + " " + last); out.add(f[0] + " " + last); out.add(f[0] + " " + last.split()[0])
+        else:
+            t = norm_nom(n or "").split()
+            if not t: continue
+            out.add(" ".join(t)); out.add(t[0])
+            if len(t) > 1: out.add(" ".join(t[:2]))
+    return {v for v in out if v}
+
 def b64(b): return base64.b64encode(b).decode()
 
 def main():
@@ -34,7 +54,7 @@ def main():
         num = norm_num(c["num"])
         if not num: continue
         ident = hashlib.sha256(("bg-regal|" + num).encode()).hexdigest()[:16]
-        for nom in sorted({norm_nom(n) for n in c["noms"] if norm_nom(n)}):
+        for nom in sorted(variants(c["noms"])):
             salt, iv = os.urandom(16), os.urandom(12)
             key = hashlib.pbkdf2_hmac("sha256", (num + "|" + nom).encode(), salt, ITER, 32)
             ct = AESGCM(key).encrypt(iv, json.dumps({"u": url}).encode(), None)
