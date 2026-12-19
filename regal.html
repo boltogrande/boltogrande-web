@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>BOLTÓGRANDE</title>
 <!-- Pàgina oculta: cap enllaç ni menú de la web hi porta. Només s'hi arriba pel QR de la targeta de regal del vinil GUILTY PÈSOL. -->
-<link rel="stylesheet" href="style.css?v=20261219b">
+<link rel="stylesheet" href="style.css?v=20261219c">
 <style>
   /* Fons i colors de l'interior del llibret de la targeta */
   html { background: #569d4e; }
@@ -77,7 +77,7 @@
     f.src = url; f.title = "Reproductor BOLTÓGRANDE"; f.allow = "picture-in-picture"; f.setAttribute("allowfullscreen", "");
     player.innerHTML = ""; player.appendChild(f);
   }
-  try { var saved = localStorage.getItem(KEY); if (saved && /^https:\/\/untitled\.stream\/embed\//.test(saved)) { show(saved); return; } } catch (e) {}
+  try { localStorage.removeItem(KEY); } catch (e) {}   // abans es recordava l'accés en aquest navegador; ara sempre demana la comanda
   var normNum = function (s) { return s.replace(/\D/g, ""); };
   var normNom = function (s) {
     return s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9ñç ]/g, " ").replace(/\s+/g, " ").trim();
@@ -106,7 +106,7 @@
     var url = null;
     try { url = await prova(num, nom); } catch (err) {}
     btn.disabled = false;
-    if (url) { try { localStorage.setItem(KEY, url); } catch (e) {} show(url); }
+    if (url) { show(url); }
     else msg.textContent = "No trobem aquesta comanda. Revisa el número i el nom tal com surten a la confirmació.";
   });
 })();
