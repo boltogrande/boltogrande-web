@@ -55,10 +55,13 @@ def main():
         if not num: continue
         ident = hashlib.sha256(("bg-regal|" + num).encode()).hexdigest()[:16]
         for nom in sorted(variants(c["noms"])):
-            salt, iv = os.urandom(16), os.urandom(12)
+            # deterministes: si les comandes no canvien, el fitxer surt idèntic (no cal publicar res)
+            salt = hashlib.sha256(("salt|" + num + "|" + nom).encode()).digest()[:16]
+            iv = hashlib.sha256(("iv|" + num + "|" + nom + "|" + url).encode()).digest()[:12]
             key = hashlib.pbkdf2_hmac("sha256", (num + "|" + nom).encode(), salt, ITER, 32)
             ct = AESGCM(key).encrypt(iv, json.dumps({"u": url}).encode(), None)
             out.append({"id": ident, "s": b64(salt), "iv": b64(iv), "c": b64(ct)})
+    out.sort(key=lambda e: (e["id"], e["s"]))
     json.dump({"it": ITER, "e": out}, sys.stdout, separators=(",", ":"))
 
 if __name__ == "__main__":
