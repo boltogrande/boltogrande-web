@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>BOLTÓGRANDE</title>
 <!-- Pàgina oculta: cap enllaç ni menú de la web hi porta. Només s'hi arriba pel QR de la targeta de regal del vinil GUILTY PÈSOL. -->
-<link rel="stylesheet" href="style.css?v=20261219e">
+<link rel="stylesheet" href="style.css?v=20261219f">
 <style>
   /* Fons i colors de l'interior del llibret de la targeta */
   html { background: #569d4e; }
@@ -24,13 +24,14 @@
   .player { width: min(100%, 640px); }
   .player iframe { display: block; width: 100%; height: 344px; border: 0; border-radius: 24px; }
   /* Capes transparents sobre el reproductor: la portada, el títol de l'àlbum i el logo d'Untitled no fan res en tocar-los (així ningú surt de /regal cap a la web d'Untitled).
-     Només queden clicables el play, el rebobinar/avançar i els tracks. Les posicions són percentatges de la caixa del reproductor: ajustables aquí.
+     Només queden clicables el play, el rebobinar/avançar i els tracks. Posicions ajustables aquí.
      Per veure-les, obre /regal?capes (es pinten en vermell). */
   .player { position: relative; }
   .player .blk { position: absolute; z-index: 2; background: transparent; cursor: default; border-radius: 0; }
-  .player .blk-cover { left: 0; top: 0; width: 34%; height: 60%; border-top-left-radius: 24px; }
-  .player .blk-title { left: 34%; top: 0; width: 66%; height: 24%; border-top-right-radius: 24px; }
-  .player .blk-logo  { right: 0; bottom: 0; width: 20%; height: 16%; border-bottom-right-radius: 24px; }
+  /* Mides en px des de les vores (el reproductor té el contingut a mida fixa: portada a dalt a l'esquerra, logo [untitled] a dalt a la dreta, títol i artista entremig; els controls i els tracks queden per sota dels 140 px) */
+  .player .blk-cover { left: 14px; top: 14px; width: 116px; height: 114px; border-top-left-radius: 20px; }
+  .player .blk-title { left: 128px; top: 62px; right: 0; height: 66px; }
+  .player .blk-logo  { right: 10px; top: 14px; width: 100px; height: 38px; }
   .player.capes .blk { background: rgba(255, 0, 0, .35); outline: 2px solid red; }
   /* Vinyeta d'accés: ocupa el lloc del reproductor fins que es valida la comanda. Dos colors i textura de tinta com la resta de la web */
   .gate { --fosc: #0b4a10; --clar: #abcea7; box-sizing: border-box; min-height: 344px; margin: 0; padding: 34px clamp(20px, 6vw, 44px); border-radius: 24px;
