@@ -6,7 +6,9 @@
   var pop = document.getElementById("shop-pop");
   if (!pop) return;
   var root = document.documentElement, KEY = "bg-shop-pop";
-  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  var home = document.getElementById("shop-home");   // bloc de la home: surt sempre que hi hagi imatge
+  var seen = false;
+  try { seen = !!sessionStorage.getItem(KEY); } catch (e) {}
   var card = pop.querySelector(".shop-pop-card"), x = document.getElementById("shop-pop-x"), btn = document.getElementById("shop-pop-btn"), img = document.getElementById("shop-pop-img");
 
   function close() {
@@ -37,7 +39,7 @@
     if (n < 240) setTimeout(function () { waitIntro(n + 1); }, 250);   // com a màxim ~60 s
   }
   var probe = new Image();
-  probe.onload = function () { waitIntro(0); };   // només si la imatge existeix
+  probe.onload = function () { if (home) home.classList.add("on"); if (!seen) waitIntro(0); };   // només si la imatge existeix
   probe.onerror = function () {};
   probe.src = img.getAttribute("src");
 })();
