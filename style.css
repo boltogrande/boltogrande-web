@@ -406,18 +406,18 @@ body.gated .announce { margin-top: 120px; }
 .shop-pop[hidden] { display: none !important; }
 html.shop-pop-open, html.shop-pop-open body { overflow: hidden; }
 .shop-pop-card { position: relative; width: min(100%, 460px); box-sizing: border-box; background: #e1dfe0; border-radius: 26px; overflow: hidden;
-  display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px; box-shadow: 0 24px 60px rgba(13,20,9,.35); animation: popin .35s cubic-bezier(.2,1.3,.4,1); }
-.shop-pop-media { position: relative; }
-.shop-pop-media img { display: block; width: 100%; height: auto; }
-.shop-pop-media h2 { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 20px 14px 0; text-align: center; color: #4cb22f;
-  font-family: var(--display); font-weight: 700; font-size: clamp(12px, 3.3vw, 17px); line-height: 1.02; letter-spacing: -.02em; text-transform: uppercase; filter: url(#ink-m); }
+  display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px 20px 22px; box-shadow: 0 24px 60px rgba(13,20,9,.35); animation: popin .35s cubic-bezier(.2,1.3,.4,1); }
+.shop-pop-media { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+.shop-pop-media img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.shop-pop-media h2 { order: -1; margin: 0; padding: 0; text-align: center; color: #4cb22f; --pt: clamp(11.5px, 3.2vw, 17px);
+  font-family: var(--display); font-weight: 700; font-size: var(--pt); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; filter: url(#ink-m); }
 .shop-pop-x { position: absolute; top: 12px; left: 12px; z-index: 2; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: #4cb22f;
   display: grid; place-items: center; cursor: pointer; border-radius: 50%; filter: url(#ink-s); }
 .shop-pop-card:focus { outline: none; }
 .shop-pop-x:hover { background: rgba(76,178,47,.16); }
 .shop-pop-x:focus-visible, .shop-pop-btn:focus-visible { outline: 3px solid #4cb22f; outline-offset: 3px; }
-.shop-pop-btn { align-self: center; display: inline-block; padding: 14px 44px; border-radius: 999px; background: #4cb22f; color: #fff; text-decoration: none;
-  font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .02em; text-transform: uppercase; }
+.shop-pop-btn { align-self: center; display: inline-block; padding: 11px 34px; border-radius: 999px; background: #4cb22f; color: #fff; text-decoration: none;
+  font-family: var(--display); font-weight: 700; font-size: clamp(11.5px, 3.2vw, 17px); letter-spacing: -.02em; text-transform: uppercase; }
 .shop-pop-btn span { display: inline-block; filter: url(#ink-s); }
 .shop-pop-btn:hover { background: #3f9a26; }
 @media (prefers-reduced-motion: reduce) { .shop-pop, .shop-pop-card { animation: none; } }
@@ -425,10 +425,10 @@ html.shop-pop-open, html.shop-pop-open body { overflow: hidden; }
 /* Inici: bloc de pre-compra entre Concerts i el videoclip (només visible si carrega assets/popup-shop.jpg) */
 .shop-home { display: none; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 420px; margin: 0 auto 26px; }
 .shop-home.on { display: flex; }
-.shop-home-media { position: relative; width: 100%; border-radius: 22px; overflow: hidden; background: #e1dfe0; }
-.shop-home-media img { display: block; width: 100%; height: auto; }
-.shop-home-media p { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 18px 18px 0; text-align: center; color: #4cb22f;
-  font-family: var(--display); font-weight: 700; font-size: clamp(13px, 3.9vw, 19px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; filter: url(#ink-m); }
+.shop-home-media { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 14px 14px 16px; border-radius: 22px; background: #e1dfe0; }
+.shop-home-media img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.shop-home-media p { order: -1; margin: 0; text-align: center; color: #4cb22f;
+  font-family: var(--display); font-weight: 700; font-size: clamp(12px, 3.3vw, 15px); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; filter: url(#ink-m); }
 .shop-home .presave { display: inline-flex; align-items: center; gap: 9px; margin-top: 0; font-size: 14px; padding: 10px 26px; }
 .shop-home .presave svg { width: 18px; height: 18px; flex: none; }
 
@@ -443,5 +443,5 @@ html.shop-pop-open, html.shop-pop-open body { overflow: hidden; }
   .home-row .conc-home .venue { font-size: clamp(11px, 1.5vw, 17px); }
   .home-row .conc-home .conc-row { gap: 40px; }
   .home-row .shop-home { flex: 0 0 320px; width: 320px; max-width: 320px; margin: 0; }
-  .home-row .shop-home-media p { font-size: 11.5px; padding: 14px 12px 0; }
+  .home-row .shop-home-media p { font-size: 11.5px; }
 }
