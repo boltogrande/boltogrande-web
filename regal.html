@@ -16,7 +16,7 @@
   /* Fons i colors de l'interior del llibret de la targeta */
   html { background: #569d4e; }
   body.regal { background: #569d4e url("assets/paper-regal.jpg") 0 0 / 300px 300px repeat; color: #0c0c0c; }
-  body.regal .site-header .home img { filter: brightness(0); }
+  body.regal .site-header .home img { filter: url(#logo-white); }
   body.regal main { gap: 34px; padding-block: 100px 64px; }
   .hw { display: block; height: auto; margin: 0; }
   .hw-title { width: min(90.1%, 577px); }
@@ -67,7 +67,7 @@
 </style>
 </head>
 <body class="regal">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="logo-neon" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.329  0 0 0 0 1  0 0 0 0 0.278  0 0 0 1 0"/></filter>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="logo-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 0"/></filter>
   <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter><filter id="ink-btn" x="-8%" y="-40%" width="116%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feGaussianBlur in="d" stdDeviation="0.5" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer></filter><filter id="ink-m" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feGaussianBlur in="d" stdDeviation="0.45" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="5" intercept="-2"/></feComponentTransfer></filter><filter id="ink-s" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.55" result="d"/><feGaussianBlur in="d" stdDeviation="0.3" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="4" intercept="-1.5"/></feComponentTransfer></filter><filter id="ink-l" x="-3%" y="-4%" width="106%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feGaussianBlur in="d" stdDeviation="0.5" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer></filter></svg>
 <header class="site-header">
   <span class="home"><img src="assets/logo-boltogrande.webp" alt="BOLTÓGRANDE"></span>
