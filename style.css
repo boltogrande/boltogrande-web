@@ -434,7 +434,7 @@ html.shop-pop-open, html.shop-pop-open body { overflow: hidden; }
 
 /* Inici: concerts i pre-compra en una mateixa fila a l'escriptori */
 .home-row { display: contents; }
-@media (min-width: 900px) {
+@media (min-width: 740px) {
   .home-row { display: flex; align-items: center; justify-content: center; gap: 56px; width: 100%; margin: 0 0 26px; }
   .home-row .conc-home { flex: 1 1 0; min-width: 0; margin: 0; }
   .home-row .conc-home .conc-title { font-size: clamp(15px, 2vw, 24px); }
@@ -465,3 +465,7 @@ main > .presave, .shop-home .presave, .conc-home .presave { box-sizing: border-b
 main > .presave, .shop-home .presave, .conc-home .presave { width: 172px; min-width: 172px; padding: 0; }
 .ticker .tk-man { display: inline-block; height: 1.05em; aspect-ratio: 264 / 369; vertical-align: -.16em; margin: 0 .15em; background: #4cb22f;
   -webkit-mask: url("assets/alter-ego-cor.webp") center / contain no-repeat; mask: url("assets/alter-ego-cor.webp") center / contain no-repeat; }
+
+/* Mòbil: fins al 6 de gener de 2027 a les 10:00, primer la pre-compra i després els concerts (gate.js posa html.shop-first). Després, l'ordre torna a ser concerts + pre-compra */
+.ticker { order: -2; }
+@media (max-width: 739px) { html.shop-first .shop-home { order: -1; } }
