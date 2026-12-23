@@ -445,3 +445,21 @@ html.shop-pop-open, html.shop-pop-open body { overflow: hidden; }
   .home-row .shop-home { flex: 0 0 320px; width: 320px; max-width: 320px; margin: 0; }
   .home-row .shop-home-media p { font-size: 11.5px; }
 }
+
+/* Banner superior de la home: text que va de dreta a esquerra en bucle, a tot l'ample, fons blanc-gris i lletres verdes */
+body { overflow-x: clip; }
+.ticker { width: 100vw; max-width: 100vw; margin: -14px 0 0; padding: 9px 0; background: #e1dfe0; color: #4cb22f; overflow: hidden; align-self: center; }
+.ticker-track { display: flex; width: max-content; animation: ticker 30s linear infinite; will-change: transform; }
+.ticker-set { display: flex; flex: none; }
+.tk { flex: none; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: clamp(18px, 5.6vw, 52px); line-height: 1.1; letter-spacing: -.035em; text-transform: uppercase; }
+.ticker .tk img { display: inline-block; height: 1.05em; width: auto; max-width: none; vertical-align: -.16em; margin: 0 .15em; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (min-width: 740px) { .ticker-track { animation-duration: 48s; } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+/* Els tres botons de la home (Entrades, Pre-compra, Escolta'l aquí) amb la mateixa mida */
+main > .presave, .shop-home .presave, .conc-home .presave { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-width: 164px; height: 44px; padding: 0 26px; font-size: 14px; margin-top: 6px; }
+.shop-home .presave { margin-top: 0; }
+.conc-home .tix-d { display: none; }
+main > .presave, .shop-home .presave, .conc-home .presave { width: 172px; min-width: 172px; padding: 0; }
