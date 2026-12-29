@@ -14,7 +14,7 @@
   var NOGIFT = Date.parse("2027-01-04T16:00:00+01:00");
   function noGift() {
     [document.getElementById("shop-pop-t"), home && home.querySelector(".shop-home-media p")].forEach(function (el) {
-      if (el) el.innerHTML = 'Guilty Pèsol vinil <span style="text-transform:none">i</span> CD';
+      if (el) el.innerHTML = 'Guilty Pèsol · vinil <span style="text-transform:none">i</span> CD';
     });
   }
   if (Date.now() >= NOGIFT) noGift();
