@@ -469,3 +469,15 @@ main > .presave, .shop-home .presave, .conc-home .presave { width: 172px; min-wi
 /* Mòbil: fins al 6 de gener de 2027 a les 10:00, primer la pre-compra i després els concerts (gate.js posa html.shop-first). Després, l'ordre torna a ser concerts + pre-compra */
 .ticker { order: -2; }
 @media (max-width: 739px) { html.shop-first .shop-home { order: -1; } }
+
+/* Inici, escriptori: els botons Entrades i Pre-compra a la mateixa alçada; la informació dels concerts, centrada al costat del requadre */
+@media (min-width: 740px) {
+  .home-row { align-items: stretch; }
+  .home-row .shop-home { justify-content: space-between; }
+  .home-row .conc-home .conc-title { margin-top: auto; margin-bottom: 18px; font-size: clamp(17px, 2.2vw, 28px); }
+  .home-row .conc-home .conc-row { margin-bottom: auto; grid-template-columns: auto auto; justify-content: center; gap: 34px; }
+  .home-row .conc-home .city { font-size: clamp(20px, 2.8vw, 34px); }
+  .home-row .conc-home .date { font-size: clamp(12px, 1.7vw, 21px); }
+  .home-row .conc-home .venue { font-size: clamp(12px, 1.6vw, 19px); }
+  .home-row .conc-home .presave, .home-row .shop-home .presave { margin-top: 0; }
+}
