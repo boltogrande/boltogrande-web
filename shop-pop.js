@@ -9,9 +9,9 @@
   var home = document.getElementById("shop-home");   // bloc de la home: surt sempre que hi hagi imatge
   var seen = false;
   try { seen = !!sessionStorage.getItem(KEY); } catch (e) {}
-  // Canvi de text programat: a partir del 4/1/2027 a les 16:00 (hora peninsular) ja no hi ha detall de regal.
+  // Canvi de text programat: a partir del 4/1/2027 a les 14:00 (hora peninsular) ja no hi ha detall de regal.
   // Canvia el títol del pop-up i el text del requadre de la home. (La "i" va en minúscula expressament.)
-  var NOGIFT = Date.parse("2027-01-04T16:00:00+01:00");
+  var NOGIFT = Date.parse("2027-01-04T14:00:00+01:00");
   function noGift() {
     [document.getElementById("shop-pop-t"), home && home.querySelector(".shop-home-media p")].forEach(function (el) {
       if (el) el.innerHTML = 'Guilty Pèsol · vinil <span style="text-transform:none">i</span> CD';
