@@ -485,5 +485,5 @@ main > .presave, .shop-home .presave, .conc-home .presave { width: 172px; min-wi
 /* Guilty Pèsol: ninot amb el pèsol gegant al peu de l'inici (més ample que l'anterior, per la beina) i ninot que menja pèsols al banner */
 .ill { width: min(60%, 250px); }
 @media (max-width: 600px) { .ill { width: 190px; } }
-.ticker .tk-man { height: 1.2em; margin-block: -.1em; vertical-align: -.13em; position: relative; top: -.036em; }
+.ticker .tk-man { height: 1.2em; margin-block: -.1em; vertical-align: -.13em; position: relative; top: -.041em; }
 @media (max-width: 600px) { .ticker .tk-man { top: -.016em; } }
