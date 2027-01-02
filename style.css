@@ -463,8 +463,8 @@ main > .presave, .shop-home .presave, .conc-home .presave { box-sizing: border-b
 .shop-home .presave { margin-top: 0; }
 .conc-home .tix-d { display: none; }
 main > .presave, .shop-home .presave, .conc-home .presave { width: 172px; min-width: 172px; padding: 0; }
-.ticker .tk-man { display: inline-block; height: 1.05em; aspect-ratio: 264 / 369; vertical-align: -.16em; margin: 0 .15em; background: #4cb22f;
-  -webkit-mask: url("assets/alter-ego-cor.webp") center / contain no-repeat; mask: url("assets/alter-ego-cor.webp") center / contain no-repeat; }
+.ticker .tk-man { display: inline-block; height: 1.05em; aspect-ratio: 704 / 940; vertical-align: -.16em; margin: 0 .15em; background: #4cb22f;
+  -webkit-mask: url("assets/ninot-menja-pesols.svg") center / contain no-repeat; mask: url("assets/ninot-menja-pesols.svg") center / contain no-repeat; }
 
 /* Mòbil: fins al 6 de gener de 2027 a les 10:00, primer la pre-compra i després els concerts (gate.js posa html.shop-first). Després, l'ordre torna a ser concerts + pre-compra */
 .ticker { order: -2; }
@@ -481,3 +481,8 @@ main > .presave, .shop-home .presave, .conc-home .presave { width: 172px; min-wi
   .home-row .conc-home .venue { font-size: clamp(12px, 1.6vw, 19px); }
   .home-row .conc-home .presave, .home-row .shop-home .presave { margin-top: 0; }
 }
+
+/* Guilty Pèsol: ninot amb el pèsol gegant al peu de l'inici (més ample que l'anterior, per la beina) i ninot que menja pèsols al banner */
+.ill { width: min(60%, 250px); }
+@media (max-width: 600px) { .ill { width: 190px; } }
+.ticker .tk-man { height: 1.2em; margin-block: -.1em; vertical-align: -.13em; }

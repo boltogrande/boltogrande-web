@@ -39,7 +39,7 @@
 
   // Alter ego en bucle (fotogrames 7,0-8,0 s del vídeo): es mou, queda quiet a la pose final 8 s i torna a començar
   var N = 36, COLS = 6, ROWS = 6, MS = 1000 / 30, HOLD = 8000, looping = false;
-  var pre = new Image(); pre.src = "assets/ego-loop.webp";   // precarrega l'sprite
+  var pre = new Image(); if (ego) pre.src = "assets/ego-loop.webp";   // precarrega l'sprite
   function setFrame(i) {
     ego.style.backgroundPosition = ((i % COLS) * 100 / (COLS - 1)) + "% " + (Math.floor(i / COLS) * 100 / (ROWS - 1)) + "%";
   }
