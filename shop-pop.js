@@ -1,6 +1,6 @@
 (function () {
   // Pop-up de pre-compra de la pàgina d'inici.
-  // - Només surt si existeix la imatge (assets/popup-shop.jpg); si no, no es mostra res.
+  // - Només surt si existeix la imatge (assets/popup-shop.webp); si no, no es mostra res.
   // - Surt un cop acabada la presentació, i una vegada per sessió del navegador.
   // - No es tanca amb Esc ni tocant fora: només amb la X o amb el botó "Compra ara" (que porta a la botiga).
   var pop = document.getElementById("shop-pop");
